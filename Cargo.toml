@@ -1,0 +1,27 @@
+[workspace]
+members = ["crates/lib", "crates/api"]
+resolver = "2"
+
+[workspace.package]
+version      = "0.1.0"
+edition      = "2021"
+license      = "Apache-2.0"
+authors      = ["KVM Privacy Authors"]
+repository   = "https://github.com/qiurui144/kvm-privacy"
+rust-version = "1.74"
+
+[workspace.dependencies]
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex      = "1"
+anyhow     = "1"
+thiserror  = "1"
+uuid       = { version = "1", features = ["v4"] }
+tracing    = "0.1"
+
+# api-only
+axum       = "0.7"
+tokio      = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+base64     = "0.22"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
